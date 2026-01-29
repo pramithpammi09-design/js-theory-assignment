@@ -1,0 +1,197 @@
+1.1 Difference between HTTP and HTTPS
+
+HTTP (HyperText Transfer Protocol):
+
+Unsecured protocol for transferring web data
+Data is transferred in plain text
+Uses port 80
+No encryption, vulnerable to eavesdropping and man-in-the-middle attacks
+HTTPS (HTTP Secure):
+
+Secure version of HTTP with encryption
+Uses SSL/TLS encryption to protect data
+Uses port 443
+Data is encrypted during transmission
+Provides authentication, data integrity, and confidentiality
+Required for secure transactions (e-commerce, banking)
+1.2 Define Web Architecture
+
+Web architecture refers to the structural design and functional organization of the World Wide Web, including:
+
+Client-Server Model: Browser (client) requests resources from web servers
+Three-Tier Architecture:
+
+Presentation Tier: User interface (HTML, CSS, JavaScript)
+Application Tier: Business logic (server-side languages like Node.js, Python, PHP)
+Data Tier: Database storage (MySQL, MongoDB, etc.)
+Protocols: HTTP/HTTPS for communication
+Components: Web browsers, web servers, databases, DNS, CDNs
+RESTful Architecture: Stateless client-server communication using HTTP methods
+1.3 Difference between ARIA and WAI-ARIA
+
+ARIA (Accessible Rich Internet Applications):
+
+General term for making web content accessible to people with disabilities
+WAI-ARIA (Web Accessibility Initiative - ARIA):
+
+Official technical specification developed by W3C's Web Accessibility Initiative
+Provides framework to add attributes to HTML elements
+Defines ways to make web content more accessible to people with disabilities
+Includes roles, states, and properties for assistive technologies
+Key Difference: ARIA is the general concept, while WAI-ARIA is the specific W3C standard implementation.
+
+1.5 Behind the Screen: How Web Works
+
+User enters URL in browser (e.g., https://www.example.com)
+DNS Lookup: Browser queries DNS servers to translate domain to IP address
+TCP Connection: Browser establishes TCP connection with server (3-way handshake)
+TLS Handshake: For HTTPS, establishes secure encrypted connection
+HTTP Request: Browser sends HTTP GET request for the resource
+Server Processing: Web server processes request, may query database
+HTTP Response: Server sends back HTML, CSS, JS files
+Browser Rendering:
+
+Parses HTML to create DOM tree
+Parses CSS to create CSSOM tree
+Combines DOM and CSSOM to create Render Tree
+Layout calculation (reflow)
+Painting pixels on screen
+JavaScript Execution: Browser executes JavaScript, which can modify DOM/CSSOM
+1.6 Define CDN (Content Delivery Network)
+
+A CDN is a geographically distributed network of servers that:
+
+Caches static content (images, CSS, JS, videos) closer to users
+Reduces latency by serving content from nearest edge server
+Improves website performance and load times
+Provides DDoS protection and load balancing
+Reduces bandwidth costs for origin server
+Examples: Cloudflare, Akamai, Amazon CloudFront
+1.7 Define DNS (Domain Name System)
+
+DNS is the phonebook of the internet that:
+
+Translates human-readable domain names (www.example.com) to IP addresses (192.0.2.1)
+Hierarchical distributed database system
+Components:
+
+Root DNS Servers: 13 sets worldwide, direct to TLD servers
+TLD Servers: Handle .com, .org, .net, etc.
+Authoritative Name Servers: Store actual DNS records for domains
+Recursive Resolvers: Intermediary between client and DNS servers
+Record types: A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail), TXT (text), NS (name server)
+
+
+1.6 Define CDN (Content Delivery Network)
+
+A CDN is a geographically distributed network of servers that:
+
+Caches static content (images, CSS, JS, videos) closer to users
+Reduces latency by serving content from nearest edge server
+Improves website performance and load times
+Provides DDoS protection and load balancing
+Reduces bandwidth costs for origin server
+Examples: Cloudflare, Akamai, Amazon CloudFront
+1.7 Define DNS (Domain Name System)
+
+DNS is the phonebook of the internet that:
+
+Translates human-readable domain names (www.example.com) to IP addresses (192.0.2.1)
+Hierarchical distributed database system
+Components:
+
+Root DNS Servers: 13 sets worldwide, direct to TLD servers
+TLD Servers: Handle .com, .org, .net, etc.
+Authoritative Name Servers: Store actual DNS records for domains
+Recursive Resolvers: Intermediary between client and DNS servers
+Record types: A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail), TXT (text), NS (name server)
+
+
+.5 NPM and NPX Exploration
+
+
+/*
+NPM (Node Package Manager):
+- Default package manager for Node.js
+- Installed with Node.js
+- Used for managing dependencies in projects
+
+NPX (Node Package Executor):
+- Comes with npm (version 5.2.0+)
+- Used to execute packages without installing them globally
+- Useful for one-time package usage
+
+Key Differences:
+1. npm installs packages locally/globally, npx executes them
+2. npx downloads packages temporarily if not installed
+3. npx allows running packages without polluting global namespace
+
+Common Commands:
+NPM:
+- npm init: Initialize new project
+- npm install <package>: Install package locally
+- npm install -g <package>: Install package globally
+- npm update: Update packages
+- npm uninstall <package>: Remove package
+- npm run <script>: Run npm script
+- npm audit: Check for vulnerabilities
+
+NPX:
+- npx create-react-app my-app: Create React app without installing globally
+- npx eslint .: Run ESLint without installation
+- npx cowsay "Hello": Run cowsay temporarily
+- npx http-server: Start HTTP server without install
+
+Package.json Structure:
+{
+  "name": "project-name",
+  "version": "1.0.0",
+  "description": "Project description",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "jest"
+  },
+  "dependencies": {
+    "express": "^4.18.0",
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.0",
+    "jest": "^28.0.0"
+  }
+}
+
+Versioning:
+- ^4.18.0: Updates to latest minor/patch version (4.x.x)
+- ~4.18.0: Updates to latest patch version (4.18.x)
+- 4.18.0: Exact version
+- *: Latest version (not recommended)
+
+Best Practices:
+1. Always use package.json to track dependencies
+2. Use semantic versioning
+3. Include .gitignore to exclude node_modules
+4. Use npm scripts for common tasks
+5. Regularly update dependencies (npm update)
+6. Audit dependencies for security (npm audit)
+
+Example Workflow:
+1. npm init -y (create package.json)
+2. npm install express (add dependency)
+3. npm install -D nodemon (add dev dependency)
+4. npx create-react-app client (create React app)
+5. npm run start (run application)
+
+Common Packages:
+- Express: Web framework
+- React/Vue/Angular: Frontend frameworks
+- Lodash: Utility library
+- Axios: HTTP client
+- Mongoose: MongoDB ODM
+- Jest: Testing framework
+- Webpack: Module bundler
+- Babel: JavaScript compiler
+*/
+
